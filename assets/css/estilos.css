@@ -257,3 +257,44 @@ h1{font-size:40px;line-height:1.16;margin:0}
   html{scroll-behavior:auto}
   *{transition:none !important;animation:none !important}
 }
+
+
+/* ---------- Legibilidad móvil: ajustes exclusivos para celular ---------- */
+@media (max-width:680px){
+  body{font-size:16px;line-height:1.7}
+
+  h1{font-size:32px}
+  .portada-cat h1{font-size:29px}
+  .entradilla,.portada-cat .entradilla{font-size:16px;line-height:1.65}
+  .firma{font-size:16px}
+  .etiqueta{font-size:12px;letter-spacing:.2em}
+  .titulo-seccion{font-size:14px}
+
+  .acceso .nombre{font-size:17px}
+  .acceso .pista{font-size:13px}
+
+  .promos-caja p{font-size:16px}
+  .promos-caja .destacado{font-size:17px}
+  .boton-secundario,.boton-wa,.red{font-size:16px}
+
+  .volver{font-size:14px}
+  .chips a{font-size:13px}
+
+  .tarjeta-cabeza h2{font-size:24px}
+  .tarjeta-cabeza .nota{font-size:12px}
+  .descripcion{font-size:16px;line-height:1.7}
+  .rotulo-lista{font-size:12px}
+  .precios li,.zonas li{font-size:16px}
+  .precios .importe{font-size:18px}
+  .precios small{font-size:14px}
+  .nota-precio{font-size:14px}
+
+  .contacto h2{font-size:24px}
+  .contacto .sub{font-size:16px}
+  .horarios .rotulo{font-size:12px}
+  .horarios p{font-size:16px}
+  .horarios p b{font-size:17px}
+  .horarios .aviso{font-size:14px}
+  .datos{font-size:14px}
+  .legales{font-size:12.5px}
+}
