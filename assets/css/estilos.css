@@ -1,0 +1,259 @@
+/* ============================================================
+   STUDIO B&B – BRENDA BRISEÑO
+   Hoja de estilos única · Sitio estático
+   Paleta y sistema aprobados en la Etapa 3 (v9)
+   ============================================================ */
+
+/* ---------- Tipografías autoalojadas (sin peticiones externas) ---------- */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300;font-display:swap;
+  src:url("../fuentes/CormorantGaramond-300.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;
+  src:url("../fuentes/CormorantGaramond-400.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;
+  src:url("../fuentes/CormorantGaramond-500.woff2") format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;
+  src:url("../fuentes/CormorantGaramond-400i.woff2") format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:300;font-display:swap;
+  src:url("../fuentes/Jost-300.woff2") format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:400;font-display:swap;
+  src:url("../fuentes/Jost-400.woff2") format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;
+  src:url("../fuentes/Jost-500.woff2") format("woff2")}
+
+/* ---------- Tokens ---------- */
+:root{
+  --marfil:#FBF7F2;
+  --blanco:#FFFDFA;
+  --rosa-satin:#F3DCD6;
+  --rosa-palo:#E0B4AE;
+  --rosa-polvo:#C79492;
+  --oro:#B76E79;
+  --cobre:#9C5B2E;
+  --tinta:#3A3533;
+  --gris:#6E6663;
+  --linea:#EADFD7;
+
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+  --ancho:1020px;
+  --radio:16px;
+  --sombra:0 10px 30px rgba(156,91,46,.06);
+  --sombra-alta:0 16px 40px rgba(156,91,46,.12);
+}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--marfil);
+  color:var(--tinta);
+  font-family:var(--sans);
+  font-weight:400;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:var(--cobre)}
+a:hover{color:var(--oro)}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:.01em;color:var(--tinta);margin:0}
+
+.saltar{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--blanco);color:var(--cobre);padding:12px 18px;border-radius:0 0 12px 0;
+}
+.saltar:focus{left:0}
+
+.contenedor{width:100%;max-width:var(--ancho);margin:0 auto;padding:0 22px}
+
+/* ---------- Cabecera ---------- */
+.cabecera{
+  padding:30px 22px 22px;text-align:center;
+  background:radial-gradient(120% 140% at 50% -30%, #F3DCD6 0%, var(--marfil) 62%);
+}
+.cabecera a{display:inline-block;text-decoration:none}
+.logotipo{width:330px;max-width:78%;height:auto;margin:0 auto}
+
+/* ---------- Portada (inicio) ---------- */
+.portada{padding:34px 22px 8px;text-align:center;max-width:760px;margin:0 auto}
+.etiqueta{
+  font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--cobre);
+  margin:0 0 12px;font-weight:400;
+}
+h1{font-size:40px;line-height:1.16;margin:0}
+.filete{width:64px;height:1px;background:var(--rosa-palo);margin:18px auto 20px;position:relative}
+.filete::after{
+  content:"";position:absolute;left:50%;top:-2.5px;width:5px;height:5px;border-radius:50%;
+  background:var(--oro);transform:translateX(-50%);
+}
+.entradilla{font-size:17px;color:var(--gris);margin:0 auto;max-width:620px}
+.firma{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--rosa-polvo);margin:14px 0 0}
+
+/* ---------- Rejilla de accesos (inicio) ---------- */
+.titulo-seccion{
+  text-align:center;margin:44px auto 18px;font-family:var(--serif);font-size:13px;font-weight:400;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--gris);
+}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 8px}
+.acceso{
+  display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;
+  text-decoration:none;color:var(--tinta);background:var(--blanco);
+  border:1px solid var(--linea);border-radius:var(--radio);padding:22px 12px 18px;
+  box-shadow:var(--sombra);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.acceso:hover,.acceso:focus-visible{
+  transform:translateY(-3px);border-color:var(--rosa-palo);box-shadow:var(--sombra-alta);color:var(--tinta);
+}
+.acceso svg{width:30px;height:30px;stroke:var(--oro);fill:none;stroke-width:1.2;
+  stroke-linecap:round;stroke-linejoin:round}
+.acceso .nombre{font-family:var(--serif);font-size:16.5px;line-height:1.25}
+.acceso .pista{font-size:11.5px;letter-spacing:.04em;color:var(--gris)}
+
+/* ---------- Promociones ---------- */
+.promos{max-width:var(--ancho);margin:30px auto 0;padding:0 22px}
+.promos-caja{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  background:var(--rosa-satin);border-radius:var(--radio);padding:16px 20px;
+}
+.promos-caja p{margin:0;font-size:14.5px;color:#5c4a45}
+.promos-caja .destacado{font-family:var(--serif);font-size:16px;color:var(--cobre)}
+.boton-secundario{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#fff;
+  color:var(--tinta);border:1px solid var(--linea);border-radius:999px;padding:12px 20px;font-size:14.5px;
+  transition:border-color .2s ease,background .2s ease;
+}
+.boton-secundario:hover{border-color:var(--oro);background:#fff;color:var(--tinta)}
+.boton-secundario svg{width:18px;height:18px;stroke:var(--oro);fill:none;stroke-width:1.4;
+  stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Vista de categoría ---------- */
+.volver-barra{padding:18px 22px 0;max-width:var(--ancho);margin:0 auto}
+.volver{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--cobre);
+  font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+}
+.volver:hover{color:var(--oro)}
+.volver svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+
+.portada-cat{padding:26px 22px 6px;text-align:center;max-width:760px;margin:0 auto}
+.portada-cat h1{font-size:36px}
+.portada-cat .entradilla{font-size:16px}
+
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0 0;padding:0;list-style:none}
+.chips a{
+  display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  color:var(--cobre);border:1px solid var(--rosa-palo);border-radius:999px;padding:7px 16px;background:#fff;
+  transition:background .2s ease,border-color .2s ease;
+}
+.chips a:hover{background:var(--rosa-satin);border-color:var(--oro);color:var(--cobre)}
+
+/* ---------- Tarjeta de servicio ---------- */
+.tarjeta{
+  background:var(--blanco);border:1px solid var(--linea);border-radius:18px;
+  padding:24px;margin:26px 0;box-shadow:var(--sombra);scroll-margin-top:24px;
+}
+.tarjeta-cabeza{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--linea);padding-bottom:12px;margin-bottom:18px;
+}
+.tarjeta-cabeza h2{font-size:23px}
+.tarjeta-cabeza .nota{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa-polvo);
+}
+.tarjeta-cuerpo{display:grid;grid-template-columns:288px 1fr;gap:28px;align-items:start}
+
+.foto{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;
+  background:linear-gradient(160deg,#F7EDE8,#FBF7F2);border:1px solid var(--linea);
+  display:flex;align-items:center;justify-content:center}
+.foto img.imagen{width:100%;height:100%;object-fit:cover;object-position:center}
+.foto img.marca{width:52%;max-width:130px;opacity:.35;height:auto}
+
+.descripcion{font-size:14.8px;color:#4b443f;margin:0 0 14px;max-width:64ch}
+.descripcion p{margin:0 0 10px}
+.descripcion p:last-child{margin-bottom:0}
+
+.rotulo-lista{
+  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--rosa-polvo);
+  margin:18px 0 2px;
+}
+.precios{list-style:none;margin:0;padding:0}
+.precios li{display:flex;align-items:baseline;gap:8px;padding:9px 0;font-size:15px}
+.precios .puntos{flex:1;border-bottom:1px dotted var(--rosa-palo);transform:translateY(-4px)}
+.precios .importe{font-family:var(--serif);font-size:16.5px;color:var(--cobre);white-space:nowrap}
+.precios small{font-size:12.5px;color:var(--gris);letter-spacing:.02em}
+
+.zonas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.zonas li{font-size:15px;padding:9px 0;border-bottom:1px dotted var(--rosa-palo);color:#4b443f}
+
+.nota-precio{font-size:13px;color:var(--gris);margin:12px 0 0;font-style:italic}
+
+.boton-wa{
+  display:inline-flex;align-items:center;gap:8px;margin-top:16px;text-decoration:none;
+  background:var(--oro);color:#fff;border-radius:999px;padding:11px 22px;font-size:14px;
+  letter-spacing:.04em;border:1px solid var(--oro);transition:background .2s ease,border-color .2s ease;
+}
+.boton-wa:hover,.boton-wa:focus-visible{background:var(--cobre);border-color:var(--cobre);color:#fff}
+.boton-wa svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Contacto (pie de todas las vistas) ---------- */
+.contacto{
+  margin-top:46px;background:var(--blanco);border-top:1px solid var(--linea);
+  padding:38px 22px 30px;text-align:center;
+}
+.contacto h2{font-size:26px;margin:0 0 6px}
+.contacto .sub{color:var(--gris);font-size:15px;margin:0 0 24px}
+.redes{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;max-width:720px;margin:0 auto}
+.red{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--tinta);
+  background:var(--marfil);border:1px solid var(--linea);border-radius:999px;
+  padding:12px 20px;font-size:14.5px;transition:border-color .2s ease,background .2s ease;
+}
+.red:hover{border-color:var(--oro);background:#fff;color:var(--tinta)}
+.red svg{width:18px;height:18px;stroke:var(--oro);fill:none;stroke-width:1.4;
+  stroke-linecap:round;stroke-linejoin:round}
+.red.destacada{border-color:var(--oro);background:#fff;font-weight:500;color:var(--cobre)}
+.red.destacada svg{stroke:var(--cobre)}
+
+.horarios{margin:30px auto 0;max-width:520px;padding-top:22px;border-top:1px solid var(--linea)}
+.horarios .rotulo{
+  font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--cobre);margin:0 0 10px;
+}
+.horarios p{margin:0 0 3px;font-size:14.5px;color:#4b443f}
+.horarios p b{font-family:var(--serif);font-weight:400;font-size:15.5px;color:var(--tinta)}
+.horarios .aviso{margin-top:10px;font-size:13px;color:var(--gris);font-style:italic}
+
+.datos{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--gris)}
+.datos a{color:var(--cobre);text-decoration:none;border-bottom:1px solid var(--rosa-palo)}
+.legales{margin:26px 0 0;font-size:11.5px;color:#9c9491;letter-spacing:.03em}
+
+/* ---------- Adaptación a pantallas ---------- */
+@media (max-width:900px){
+  .rejilla{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:680px){
+  h1{font-size:30px}
+  .portada-cat h1{font-size:27px}
+  .entradilla{font-size:15.5px}
+  .portada-cat .entradilla{font-size:15px}
+  .rejilla{grid-template-columns:repeat(2,1fr);gap:11px}
+  .acceso{padding:18px 8px 14px}
+  .acceso .nombre{font-size:15px}
+  .logotipo{width:250px}
+  .tarjeta{padding:18px}
+  .tarjeta-cuerpo{grid-template-columns:1fr;gap:18px}
+  .zonas{grid-template-columns:1fr}
+  .contacto h2{font-size:22px}
+  .contacto{padding:32px 18px 26px}
+  .datos{gap:14px;font-size:12.5px}
+}
+
+/* ---------- Accesibilidad: menos movimiento ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important;animation:none !important}
+}
