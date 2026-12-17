@@ -298,3 +298,36 @@ h1{font-size:40px;line-height:1.16;margin:0}
   .datos{font-size:14px}
   .legales{font-size:12.5px}
 }
+
+
+/* ---------- Refuerzo de lectura en páginas de servicios (solo móvil) ---------- */
+@media (max-width:680px){
+  /* Texto principal dentro de cada servicio */
+  .tarjeta{padding:20px}
+  .tarjeta-cabeza{gap:8px;padding-bottom:14px;margin-bottom:18px}
+  .tarjeta-cabeza h2{font-size:27px;line-height:1.2}
+  .tarjeta-cabeza .nota{font-size:14px;letter-spacing:.1em}
+
+  .descripcion,
+  .descripcion p{
+    font-size:18px;
+    line-height:1.75;
+  }
+
+  /* Nombres de listas, tratamientos y precios */
+  .rotulo-lista{font-size:14px;letter-spacing:.16em;margin-top:22px}
+  .precios li,
+  .zonas li{
+    font-size:18px;
+    line-height:1.55;
+    padding:12px 0;
+  }
+  .precios .importe{font-size:20px}
+  .precios small{font-size:16px;line-height:1.5}
+  .nota-precio{font-size:16px;line-height:1.6}
+
+  /* Navegación y botones de las páginas de servicios */
+  .chips a{font-size:14px;padding:9px 16px}
+  .boton-wa{font-size:17px;padding:13px 22px}
+  .volver{font-size:14px}
+}
